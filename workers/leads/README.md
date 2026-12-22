@@ -12,7 +12,7 @@ Stores every demo request from `contact.html` in a Cloudflare D1 database, and c
    - rate-limits to 5 requests a minute per IP
    - drops bots that fill in the hidden `_honey` field
    - validates the fields and caps the body at 64 KB
-   - stores the lead once, skipping a repeat of the same email and message within 10 minutes, and retries D1 writes that fail with a transient error
+   - stores the lead once, skipping a repeat of the same email and form details within 10 minutes, and retries D1 writes that fail with a transient error
    - posts to Slack, if `SLACK_WEBHOOK_URL` is set
 
 If the Worker is down or not deployed yet, the beacon fails quietly. The email still goes out.
@@ -57,10 +57,21 @@ If the zone is in a different account from the token, the deploy fails with "Cou
 
 `book.html` (the `/book` page) and `contact.html` both post here. When the secret `HUBSPOT_TOKEN` is set, each new lead:
 
-1. upserts a HubSpot contact by email (a returning visitor updates their record, no duplicate)
-2. opens a deal named `Demo request | <venue>` in the default pipeline, first stage, linked to that contact, with the booking details (interest, venue type, preferred day and time, phone) in the deal description
+1. finds the HubSpot contact by email, or creates it. An existing contact is never edited, because anyone can type anyone's email into a form. New details go in the deal description
+2. opens a deal linked to that contact, with everything the visitor typed in the deal description. It is named `Demo request | <venue>` for a booking, `Website quote | <venue>` for a website package, and `Enquiry | <venue>` for anything else
 
-If D1 is down but HubSpot works, the lead still counts as saved. Double submits within 10 minutes open one deal, not two.
+If D1 is down but HubSpot works, the lead still counts as saved. Repeats of the same submission open one deal, not two: each deal description starts with a `Ref: web-...` code, and a deal from the last 4 days with the same code is not opened again.
+
+If HubSpot fails, the lead stays `pending` in D1 and a cron retries it every 15 minutes, up to 10 attempts in all. After that `hubspot_status` is `failed`. To find and requeue those:
+
+```sql
+SELECT id, created_at, name, email FROM leads WHERE hubspot_status = 'failed';
+UPDATE leads SET hubspot_status = 'pending', hubspot_attempts = 0 WHERE hubspot_status = 'failed';
+```
+
+Leads stored while `HUBSPOT_TOKEN` is not set are not sent to HubSpot later.
+
+Deals go to the pipeline and stage in `HUBSPOT_PIPELINE` and `HUBSPOT_STAGE` in `wrangler.jsonc`. If you replace the first stage in HubSpot, update them with the new internal ids.
 
 Setup:
 
@@ -80,7 +91,8 @@ The token is never logged, even when a HubSpot call fails.
 Open the Cloudflare dashboard > Storage & Databases > D1 > `samsquared-leads` > Console, and run:
 
 ```sql
-SELECT created_at, name, email, venue, interest, message
+SELECT created_at, name, email, phone, venue, venue_type, interest,
+       preferred_date, preferred_time, message, hubspot_status
 FROM leads
 ORDER BY created_at DESC
 LIMIT 50;

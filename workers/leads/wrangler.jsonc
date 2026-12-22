@@ -27,8 +27,15 @@
   ],
 
   "vars": {
-    "ALLOWED_ORIGINS": "https://samsquaredsoftwares.com,https://www.samsquaredsoftwares.com"
+    "ALLOWED_ORIGINS": "https://samsquaredsoftwares.com,https://www.samsquaredsoftwares.com",
+    // Where new HubSpot deals land. These are the internal ids of the
+    // "Sam Squared Sales" pipeline and its first stage, "New lead".
+    "HUBSPOT_PIPELINE": "default",
+    "HUBSPOT_STAGE": "appointmentscheduled"
   },
+
+  // Retries HubSpot syncs that failed.
+  "triggers": { "crons": ["*/15 * * * *"] },
 
   // Optional secret: SLACK_WEBHOOK_URL (wrangler secret put SLACK_WEBHOOK_URL)
 
