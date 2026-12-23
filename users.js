@@ -297,7 +297,7 @@
         var suspending = o.status === 'active';
         actions.appendChild(button(suspending ? 'Suspend' : 'Reactivate', function () {
           var effect = hasRemove
-            ? 'They are signed out and cannot sign in until you reactivate them.'
+            ? 'They are signed out and cannot sign in until you reactivate them. Invites they sent that are still pending are cancelled, and reactivating does not bring them back.'
             : 'They lose access to the console straight away.';
           if (suspending && !confirm('Suspend ' + (o.display_name || o.email) + '? ' + effect)) return;
           if (!suspending && !confirm('Reactivate ' + (o.display_name || o.email) + ' as ' + r.label + '? They can sign in again straight away.')) return;
@@ -307,7 +307,7 @@
         if (hasRemove) {
           actions.appendChild(button('Remove', function () {
             var who = o.display_name || o.email;
-            if (!confirm('Remove ' + who + '? They are signed out, cannot sign in, and move to Removed users. You can restore them later.')) return;
+            if (!confirm('Remove ' + who + '? They are signed out, cannot sign in, and move to Removed users. You can restore them later. Invites they sent that are still pending are cancelled, and restoring does not bring them back.')) return;
             act('fleet_remove_operator', { p_operator: o.id }, who + ' removed.');
           }, 'danger'));
         }
