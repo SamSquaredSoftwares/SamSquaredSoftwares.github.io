@@ -10,36 +10,36 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Figtree:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#22040b;--deep:#160207;--card:#380a15;--line:#86404c;--ink:#fff0ec;--soft:#e5b9b5;--hot:#ff4a36;--ice:#c8fff1}
+:root{color-scheme:dark;--bg:#12133d;--deep:#080a26;--card:#1f1e57;--line:#6c66b8;--ink:#f2f0ff;--soft:#c6c2f0;--hot:#a98bff;--ice:#ffe6ad}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.logo{font-family:Unbounded,Figtree,sans-serif;line-height:1.08;margin:0}
 h1{font-size:clamp(32px,5.4vw,52px)}h2{font-size:clamp(24px,3.6vw,34px);margin-bottom:22px}h3{font-size:18px}p{margin:0}
 a{color:inherit}.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
-.demo{background:var(--ice);color:#06281f;text-align:center;font-weight:600;font-size:14px;padding:8px 16px}
+.demo{background:var(--ice);color:#2a1f00;text-align:center;font-weight:600;font-size:14px;padding:8px 16px}
 nav{display:flex;justify-content:space-between;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:10px max(5vw,16px);background:var(--deep)}
 nav div{display:flex;gap:18px}nav div a{padding:10px 0;text-decoration:none;font-weight:600}.logo{font-size:22px;font-weight:700}
-.hero{background:var(--deep);padding-block:0}.hero .in{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:24px}
+.hero{background:linear-gradient(180deg,#080a26,#1c1a5c 62%,#4a3699);padding-block:0}.hero .in{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:24px}
 .hero p{margin:18px 0 26px;font-size:18px;color:var(--soft);max-width:34ch}.hero svg{display:block;width:100%;height:auto}
-.btn{display:inline-block;border:0;border-radius:10px;background:var(--hot);color:#230308;font:700 17px Figtree,sans-serif;padding:14px 22px;text-decoration:none;cursor:pointer}
-.btn:hover{background:#ff6b58}:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.btn{display:inline-block;border:0;border-radius:10px;background:var(--hot);color:#0d0a2e;font:700 17px Figtree,sans-serif;padding:14px 22px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#c0a9ff}:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
 .nights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 label.n,label.p,label.t{display:block;cursor:pointer;border:2px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
-label:has(input:checked){border-color:var(--ice);background:#4c0f1d}label:has(:focus-visible){outline:3px solid var(--ice);outline-offset:3px}
+label:has(input:checked){border-color:var(--ice);background:#34308a}label:has(:focus-visible){outline:3px solid var(--ice);outline-offset:3px}
 label.off{opacity:.62;cursor:not-allowed}
 .n input,.t input{position:absolute;opacity:0}.n b{display:block;font:700 42px/1 Unbounded,sans-serif;color:var(--hot);margin:4px 0 14px}.n p{color:var(--soft);font-size:15px;margin-top:6px}
 .buy{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.row p,.t p,small{color:var(--soft);font-size:15px}
 .q{display:flex;align-items:center;gap:6px;flex:none}.q button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}.q output{width:28px;text-align:center;font-weight:700}
 .tables{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sub{margin:34px 0 12px}
-form{color-scheme:light;background:var(--ink);color:#2a0810;border-radius:18px;padding:clamp(18px,3vw,28px)}form h2{font-size:22px;margin-bottom:12px}
-form small{color:#6d3a41}.f{display:block;font-weight:600;margin-top:12px}.f input{display:block;width:100%;margin-top:4px;height:46px;border:1px solid #a56e74;border-radius:9px;background:#fff;color:#2a0810;font:16px Figtree,sans-serif;padding:0 12px}
-form :focus-visible,form label:has(:focus-visible){outline-color:#b3121f}
-#cart div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}#cart .tot{border-top:2px solid #2a0810;margin-top:8px;padding-top:10px;font-weight:700;font-size:22px}
-fieldset{border:0;padding:0;margin:18px 0}legend{font-weight:700;margin-bottom:8px;padding:0}form label.p{background:#fff;border-color:#cfa4a6;padding:12px 14px;margin-bottom:8px;display:flex;gap:10px;border-radius:10px}form label.p:has(input:checked){background:#ffe3dd;border-color:#b3121f}.p input{accent-color:#b3121f;width:20px;height:20px;flex:none;margin:2px 0}.p small{display:block}
+form{color-scheme:light;background:var(--ink);color:#15133f;border-radius:18px;padding:clamp(18px,3vw,28px)}form h2{font-size:22px;margin-bottom:12px}
+form small{color:#4e4a80}.f{display:block;font-weight:600;margin-top:12px}.f input{display:block;width:100%;margin-top:4px;height:46px;border:1px solid #7d78b5;border-radius:9px;background:#fff;color:#15133f;font:16px Figtree,sans-serif;padding:0 12px}
+form :focus-visible,form label:has(:focus-visible){outline-color:#5a35c9}
+#cart div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}#cart .tot{border-top:2px solid #15133f;margin-top:8px;padding-top:10px;font-weight:700;font-size:22px}
+fieldset{border:0;padding:0;margin:18px 0}legend{font-weight:700;margin-bottom:8px;padding:0}form label.p{background:#fff;border-color:#b9b4e0;padding:12px 14px;margin-bottom:8px;display:flex;gap:10px;border-radius:10px}form label.p:has(input:checked){background:#e4deff;border-color:#5a35c9}.p input{accent-color:#5a35c9;width:20px;height:20px;flex:none;margin:2px 0}.p small{display:block}
 form .btn{width:100%}#msg{color:#a30d1a;font-weight:600;min-height:1.5em;margin-top:10px}
-dialog{border:0;border-radius:18px;max-width:460px;width:calc(100% - 32px);padding:26px;background:var(--ink);color:#2a0810}dialog::backdrop{background:#0b0103cc}dialog ol{padding-left:20px}dialog li{margin:8px 0}dialog .note{background:#c8fff1;border-radius:10px;padding:12px;margin:14px 0}
-.info{background:var(--hot);color:#230308}.info .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.info h3{margin-bottom:8px}
+dialog{border:0;border-radius:18px;max-width:460px;width:calc(100% - 32px);padding:26px;background:var(--ink);color:#15133f}dialog::backdrop{background:#04051acc}dialog ol{padding-left:20px}dialog li{margin:8px 0}dialog .note{background:#ffe6ad;border-radius:10px;padding:12px;margin:14px 0}
+.info{background:var(--hot);color:#0d0a2e}.info .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.info h3{margin-bottom:8px}
 footer{background:var(--deep);color:var(--soft);padding:26px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:860px){.nights{grid-template-columns:1fr 1fr}.buy{grid-template-columns:1fr}.info .in{grid-template-columns:1fr}}
 @media(max-width:620px){.hero .in{grid-template-columns:1fr;padding-top:32px;gap:0}.n b{font-size:34px}.nights,.tables{gap:10px}label.n,label.t{padding:13px}h3{font-size:16px}}
@@ -48,10 +48,10 @@ footer{background:var(--deep);color:var(--soft);padding:26px max(5vw,16px);displ
 <p class="demo">Sample page. Events, tables and prices are made up. No payment is taken.</p>
 <nav><span class="logo">The Portal</span><div><a href="#events">Events</a><a href="#book">Book</a><a href="#info">Info</a></div></nav>
 <header class="band hero"><div class="in"><div><h1>Step into the night</h1><p>Pick your night. Grab tickets or book a table. Pay in a minute.</p><a class="btn" href="#events">See events</a></div>
-<svg viewBox="0 0 600 500" role="img" aria-label="Friends walking toward a glowing arched doorway"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd9c4"/><stop offset="1" stop-color="#ff4a36"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff4a36"/><stop offset="1" stop-color="#22040b"/></linearGradient></defs>
-<path fill="#2c0610" d="M20 400V280a280 280 0 0 1 560 0v120z"/><path fill="#560c19" d="M80 400V285a220 220 0 0 1 440 0v115z"/><path fill="#961624" d="M140 400V290a160 160 0 0 1 320 0v110z"/><path fill="#d82a2b" d="M185 400V292a115 115 0 0 1 230 0v108z"/><path fill="url(#g)" d="M222 400V294a78 78 0 0 1 156 0v106z"/>
-<path fill="url(#fl)" d="M222 400h156l150 100H72z"/><path fill="none" stroke="#c8fff1" stroke-width="5" d="M222 400V294a78 78 0 0 1 156 0v106"/>
-<g fill="#160207"><circle cx="262" cy="315" r="12"/><path d="M246 336q16-14 32 0l3 44-8 3 3 55h-11l-4-46-5 46h-11l3-56-7-4z"/><circle cx="304" cy="306" r="12"/><path d="M287 328q17-14 34 0l22-34 7 5-26 46-2 37 5 60h-12l-9-52-7 52h-12l5-62z"/><circle cx="350" cy="320" r="11"/><path d="M337 339q13-11 26 0l9 56h-9l2 44h-9l-5-42-5 42h-9l2-44h-9z"/></g><g fill="#160207" opacity=".45"><path d="M244 438h28l-38 62h-42zM290 442h40l8 58h-58zM340 439h24l50 61h-46z"/></g></svg></div></header>
+<svg viewBox="0 0 600 500" role="img" aria-label="Friends walking toward a glowing arched doorway under a starry night sky"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3d6"/><stop offset="1" stop-color="#a98bff"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a98bff"/><stop offset="1" stop-color="#4a3699"/></linearGradient></defs><g fill="#f2f0ff"><circle cx="60" cy="70" r="2"/><circle cx="130" cy="30" r="3"/><circle cx="205" cy="62" r="2"/><circle cx="48" cy="180" r="2.5"/><circle cx="330" cy="14" r="2"/><circle cx="430" cy="34" r="3"/><circle cx="565" cy="150" r="3"/><circle cx="588" cy="112" r="2"/><circle cx="18" cy="28" r="2.5"/><circle cx="16" cy="250" r="2"/><circle cx="478" cy="16" r="1.5"/></g><path fill="#ffe6ad" d="M544 14a34 34 0 1 0 30 50a28 28 0 0 1-30-50z"/>
+<path fill="#171850" d="M20 400V280a280 280 0 0 1 560 0v120z"/><path fill="#292672" d="M80 400V285a220 220 0 0 1 440 0v115z"/><path fill="#463699" d="M140 400V290a160 160 0 0 1 320 0v110z"/><path fill="#7350cf" d="M185 400V292a115 115 0 0 1 230 0v108z"/><path fill="url(#g)" d="M222 400V294a78 78 0 0 1 156 0v106z"/>
+<path fill="url(#fl)" d="M222 400h156l150 100H72z"/><path fill="none" stroke="#ffe6ad" stroke-width="5" d="M222 400V294a78 78 0 0 1 156 0v106"/>
+<g fill="#080a26"><circle cx="262" cy="315" r="12"/><path d="M246 336q16-14 32 0l3 44-8 3 3 55h-11l-4-46-5 46h-11l3-56-7-4z"/><circle cx="304" cy="306" r="12"/><path d="M287 328q17-14 34 0l22-34 7 5-26 46-2 37 5 60h-12l-9-52-7 52h-12l5-62z"/><circle cx="350" cy="320" r="11"/><path d="M337 339q13-11 26 0l9 56h-9l2 44h-9l-5-42-5 42h-9l2-44h-9z"/></g><g fill="#080a26" opacity=".45"><path d="M244 438h28l-38 62h-42zM290 442h40l8 58h-58zM340 439h24l50 61h-46z"/></g></svg></div></header>
 <main><section class="band" id="events"><div class="in"><h2>Choose your night</h2><div class="nights" id="nights" role="radiogroup" aria-label="Choose your night"></div></div></section>
 <section class="band" id="book" style="padding-top:0"><div class="in buy"><div><h2 id="for"></h2><h3>Tickets</h3><div id="tix"></div><h3 class="sub">Tables</h3><div class="tables" id="tables" role="radiogroup" aria-label="Choose a table"></div></div>
 <form id="form" novalidate><h2>Your booking</h2><div id="cart" aria-live="polite"></div>
@@ -63,7 +63,7 @@ footer{background:var(--deep);color:var(--soft);padding:26px max(5vw,16px);displ
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><div id="db"></div><button class="btn" id="x">Back to the page</button></dialog>
 <script>{
 const $=i=>document.getElementById(i),R=v=>'R'+v.toLocaleString('en-US').replace(',','\u00a0');
-const N=[['Fri','15 Jan','Red Room','House and Afro tech',150],['Sat','16 Jan','Gravity','Amapiano all night',200],['Sat','23 Jan','Afterglow','Deep house and disco',180],['Sat','30 Jan','Full Circle','Month-end party',220]];
+const N=[['Fri','15 Jan','Midnight Room','House and Afro tech',150],['Sat','16 Jan','Gravity','Amapiano all night',200],['Sat','23 Jan','Afterglow','Deep house and disco',180],['Sat','30 Jan','Full Circle','Month-end party',220]];
 const T=[['Booth','Up to 6 guests',1000],['Dance floor table','Up to 8 guests',1500],['VIP lounge','Up to 12 guests',3000],['Balcony','Up to 10 guests',2000,1]];
 const K=[['General ticket','Entry from 21:00',0],['VIP ticket','Fast entry and VIP bar',200]];
 let s={n:1,q:[2,0],t:-1,who:'',mail:'',pay:'payfast'};
